@@ -1,0 +1,16 @@
+[Unit]
+Description=24/7 Multi-Platform Live Stream Service
+After=network.target
+
+[Service]
+Type=simple
+User=limon_hermes_agent
+WorkingDirectory=/home/limon_hermes_agent/live-stream
+ExecStart=/home/limon_hermes_agent/live-stream/stream.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/limon_hermes_agent/live-stream/stream.log
+StandardError=append:/home/limon_hermes_agent/live-stream/error.log
+
+[Install]
+WantedBy=multi-user.target
